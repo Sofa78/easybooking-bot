@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Записи · EasyBooking{% endblock %}{% block content %}
+<header><div><p class="eyebrow">Управление</p><h1>Все записи</h1></div></header>
+<section class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>№</th><th>Клиент</th><th>Услуга</th><th>Дата и время</th><th>Оплата</th><th>Статус</th></tr></thead><tbody>
+{% for item in items %}<tr><td>#{{ item.id }}</td><td><b>{{ item.customer_name }}</b><small>{{ item.phone }}</small></td><td>{{ item.service.name }}</td><td>{{ item.booking_date.strftime('%d.%m.%Y') }}<small>{{ item.booking_time.strftime('%H:%M') }}</small></td><td><span class="status {{ item.payment_status.value }}">{{ item.payment_status.value }}</span></td><td><select data-id="{{ item.id }}" onchange="changeStatus(this)">{% for value in ['pending','confirmed','rejected','cancelled'] %}<option value="{{ value }}" {{ 'selected' if item.status.value == value }}>{{ value }}</option>{% endfor %}</select></td></tr>{% endfor %}
+</tbody></table></div></section>
+<script>async function changeStatus(el){const body=new URLSearchParams({value:el.value});const url='/appointments/'+el.dataset.id+'/status';const r=await fetch(url,{method:'POST',body});if(!r.ok)alert('Не удалось изменить статус');}</script>{% endblock %}

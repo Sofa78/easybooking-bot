@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Обзор · EasyBooking{% endblock %}{% block content %}
+<header><div><p class="eyebrow">Сегодня</p><h1>Добрый день 👋</h1></div><div class="live">● Система работает</div></header>
+<section class="cards">
+  <article><span>Клиенты</span><strong>{{ stats.clients }}</strong><em>Всего в базе</em></article>
+  <article><span>Записи</span><strong>{{ stats.total }}</strong><em>{{ stats.pending }} ожидают</em></article>
+  <article><span>Предоплаты</span><strong>{{ stats.paid }}</strong><em>Успешно оплачено</em></article>
+  <article><span>Рейтинг</span><strong>{{ "%.1f"|format(stats.rating) }} ★</strong><em>По отзывам</em></article>
+</section>
+<section class="grid">
+  <article class="panel wide"><div class="panel-head"><div><p class="eyebrow">Динамика</p><h2>Записи за 7 дней</h2></div></div><div class="chart"><canvas id="daily"></canvas></div></article>
+  <article class="panel"><div class="panel-head"><div><p class="eyebrow">Спрос</p><h2>Популярные услуги</h2></div></div><div class="chart"><canvas id="popular"></canvas></div></article>
+</section>
+<section class="panel table-panel"><div class="panel-head"><div><p class="eyebrow">Последние</p><h2>Новые заявки</h2></div><a href="/appointments">Все записи →</a></div>
+<div class="table-wrap"><table><thead><tr><th>Клиент</th><th>Услуга</th><th>Дата</th><th>Статус</th></tr></thead><tbody>
+{% for item in recent %}<tr><td><b>{{ item.customer_name }}</b><small>{{ item.phone }}</small></td><td>{{ item.service.name }}</td><td>{{ item.booking_date.strftime('%d.%m') }} · {{ item.booking_time.strftime('%H:%M') }}</td><td><span class="status {{ item.status.value }}">{{ item.status.value }}</span></td></tr>{% endfor %}
+</tbody></table></div></section>
+<script>
+const common={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,ticks:{precision:0},grid:{color:'#edf1f5'}}}};
+new Chart(document.getElementById('daily'),{type:'line',data:{labels:{{ chart_labels|tojson }},datasets:[{data:{{ chart_values|tojson }},borderColor:'#6c5ce7',backgroundColor:'rgba(108,92,231,.12)',fill:true,tension:.38,pointRadius:4}]},options:common});
+new Chart(document.getElementById('popular'),{type:'doughnut',data:{labels:{{ popular_labels|tojson }},datasets:[{data:{{ popular_values|tojson }},backgroundColor:['#6c5ce7','#00b894','#fdcb6e','#0984e3','#e17055'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,usePointStyle:true}}}}});
+</script>{% endblock %}

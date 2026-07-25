@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Вход · EasyBooking</title><link rel="stylesheet" href="/static/app.css"><link rel="stylesheet" href="/static/enhancements.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-brand">
+      <div class="login-logo">EB</div><p class="eyebrow">EasyBooking 2.0</p>
+      <h1>Управляйте записями в одном месте</h1>
+      <p>Заявки, клиенты, предоплаты и отзывы — в защищённой панели администратора.</p>
+      <ul><li>Статистика в реальном времени</li><li>Управление заявками</li><li>Контроль качества сервиса</li></ul>
+    </section>
+    <section class="login-card">
+      <div><p class="eyebrow">Панель администратора</p><h2>Вход в аккаунт</h2>
+      <p class="login-hint">Введите данные, указанные в настройках проекта.</p></div>
+      {% if error %}<div class="login-error" role="alert">{{ error }}</div>{% endif %}
+      <form method="post" action="/login">
+        <label>Логин<input name="username" autocomplete="username" required autofocus></label>
+        <label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+        <button type="submit">Войти в панель</button>
+      </form>
+      <small>Доступ только для администратора</small>
+    </section>
+  </main>
+</body></html>

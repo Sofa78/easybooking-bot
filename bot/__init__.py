@@ -1,0 +1,2 @@
+"""EasyBooking Telegram bot."""
+
